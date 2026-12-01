@@ -1,0 +1,14 @@
+{
+  "설정완료": false,
+  "_설명": "CLAUDE.md 2번 표와 같은 값을 넣는다. 값을 모두 채운 뒤 설정완료를 true로 바꾼다. 비어 있는 동안에는 모든 공고가 '검토 필요'로 분류된다.",
+  "keywords": [],
+  "experience_years": null,
+  "regions": [],
+  "min_salary_manwon": null,
+  "job_types": [],
+  "education": "",
+  "industries": [],
+  "exclude_keywords": [],
+  "exclude_companies": [],
+  "skills": []
+}

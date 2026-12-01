@@ -1,0 +1,82 @@
+name: 채용 공고 수집
+
+on:
+  schedule:
+    - cron: "0 22 * * *"   # 매일 07:00 KST 정기 수집
+    - cron: "0 0 * * *"    # 매일 09:00 KST 실패 수집처 재수집
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "daily = 정기 수집, retry = 실패한 곳만 재수집, rejudge = 조건 바꾼 뒤 재판단"
+        type: choice
+        options: [daily, retry, rejudge]
+        default: daily
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 실행 종류 결정
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 0 * * *" ]; then
+            echo "mode=retry" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=daily" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 수집
+        if: steps.mode.outputs.mode != 'rejudge'
+        env:
+          SARAMIN_API_KEY: ${{ secrets.SARAMIN_API_KEY }}
+          WORK24_API_KEY: ${{ secrets.WORK24_API_KEY }}
+          WORK24_API_URL: ${{ secrets.WORK24_API_URL }}
+          JOBKOREA_API_URL: ${{ secrets.JOBKOREA_API_URL }}
+        run: |
+          if [ "${{ steps.mode.outputs.mode }}" = "retry" ]; then
+            python scripts/collect.py --retry
+          else
+            python scripts/collect.py
+          fi
+
+      - name: 판단 · 대시보드 갱신
+        run: |
+          case "${{ steps.mode.outputs.mode }}" in
+            retry)   python scripts/judge.py --retry ;;
+            rejudge) python scripts/judge.py --rejudge ;;
+            *)       python scripts/judge.py ;;
+          esac
+
+      - name: 결과 커밋
+        run: |
+          git config user.name "job-collector-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git commit -m "수집 결과 $(date +%F) ${{ steps.mode.outputs.mode }}"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
