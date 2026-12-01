@@ -1,14 +1,32 @@
 {
-  "설정완료": false,
+  "설정완료": true,
   "_설명": "CLAUDE.md 2번 표와 같은 값을 넣는다. 값을 모두 채운 뒤 설정완료를 true로 바꾼다. 비어 있는 동안에는 모든 공고가 '검토 필요'로 분류된다.",
-  "keywords": [],
-  "experience_years": null,
-  "regions": [],
-  "min_salary_manwon": null,
-  "job_types": [],
+  "keywords": [
+    "R&D 과제",
+    "과제관리",
+    "과제 기획",
+    "사업관리",
+    "사업기획",
+    "총무",
+    "경영지원"
+  ],
+  "experience_years": 5,
+  "regions": [
+    "서울 강남구",
+    "서울 서초구",
+    "성남시 분당구",
+    "성남시 수정구",
+    "수원시",
+    "재택"
+  ],
+  "min_salary_manwon": 4500,
+  "job_types": [
+    "정규직"
+  ],
   "education": "",
   "industries": [],
   "exclude_keywords": [],
   "exclude_companies": [],
-  "skills": []
+  "skills": [],
+  "_메모": "양재는 서초구에 포함. 판교(1·2 테크노밸리)는 성남시 분당구·수정구. exclude_* 는 사용자 답 대기 중."
 }

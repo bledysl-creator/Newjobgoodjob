@@ -82,7 +82,7 @@ def judge(job: dict, profile: dict, today: str) -> tuple[str, str]:
         if c and c.replace(" ", "") in company.replace(" ", ""):
             return OUT, f"제외: 제외 회사 '{c}'"
     for k in clean_list(profile.get("exclude_keywords")):
-        if k.lower() in text.lower():
+        if re.sub(r"\s+", "", k.lower()) in re.sub(r"\s+", "", text.lower()):
             return OUT, f"제외: 제외 키워드 '{k}'"
 
     if not profile.get("설정완료"):
@@ -143,7 +143,8 @@ def judge(job: dict, profile: dict, today: str) -> tuple[str, str]:
 
     # 직무 키워드
     keywords = clean_list(profile.get("keywords"))
-    kw_hit = [k for k in keywords if k.lower() in text.lower()]
+    flat = re.sub(r"\s+", "", text.lower())
+    kw_hit = [k for k in keywords if re.sub(r"\s+", "", k.lower()) in flat]
     if keywords and not kw_hit:
         reasons_review.append("제목·직무 분류에 희망 키워드 없음")
     elif kw_hit:
