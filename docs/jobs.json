@@ -1,15 +1,15 @@
 {
  "updated": "2026-12-01",
- "generated_at": "2026-12-01T17:06:30+09:00",
+ "generated_at": "2026-12-01T17:22:05+09:00",
  "profile_ready": true,
  "summary": {
-  "fit": 6,
-  "review": 4,
+  "fit": 7,
+  "review": 3,
   "new_today": 10,
   "closing_soon": 0,
   "closing_week": 1,
   "checked_today": 11,
-  "excluded_today": 0,
+  "excluded_today": 1,
   "seen_total": 11
  },
  "sources": [
@@ -75,6 +75,7 @@
   }
  ],
  "runs": [
+  "2026-12-01 재판단 | 11 | 꼭 맞음 7 | 검토 필요 3 | 제외 1 | 없음 (빅웨이브로보틱스 고용형태 정규직 확인)",
   "2026-12-01 재판단 | 11 | 꼭 맞음 6 | 검토 필요 4 | 제외 1 | 없음 (판단 규칙 수정: 정규직 전환·조건부 근무지·고용형태 미기재)",
   "2026-12-01 정부과제 PM 추가 | 3 | 꼭 맞음 1 | 검토 필요 2 | 제외 0 | 없음",
   "2026-12-01 추가 | 1 | 꼭 맞음 1 | 검토 필요 0 | 제외 0 | 없음 (JIN님이 찾은 잡코리아 공고)",
@@ -96,6 +97,23 @@
    "링크": "https://freehire.me/jobs/tips-seonjeong-physical-ai-gieob-jeongbu-r-d-gwaje-caegimja-caeyong-3nyeon-isang-ju-ineibeulreo-cccy6esk",
    "판단": "꼭 맞음",
    "한줄평": "꼭 맞음: 키워드 'R&D 과제', 서울 서초구 양재동, 경력 3년 이상",
+   "first_seen": "2026-12-01",
+   "new": true
+  },
+  {
+   "id": "jobkorea-50345968",
+   "source": "jobkorea",
+   "공고명": "정부과제 Project Manager",
+   "회사": "빅웨이브로보틱스㈜",
+   "근무지": "서울 강남구 역삼로 (대치동)",
+   "연봉": "회사 내규에 따름",
+   "마감일": "2026-12-11",
+   "deadline": "2026-12-11",
+   "d_day": 10,
+   "자격요건": "경력 3년 이상 · 초대졸 이상 · 정규직",
+   "링크": "https://www.jobkorea.co.kr/Recruit/GI_Read/50345968",
+   "판단": "꼭 맞음",
+   "한줄평": "꼭 맞음: 키워드 '과제관리', 서울 강남구 역삼로, 경력 3년 이상",
    "first_seen": "2026-12-01",
    "new": true
   },
@@ -181,23 +199,6 @@
    "링크": "https://freehire.me/jobs/gyeongyeongjiweon-insa-congmu-damdangja-ju-hyeondaebendiseu-n6jahzqg",
    "판단": "꼭 맞음",
    "한줄평": "꼭 맞음: 키워드 '총무', 서울 강남구, 경력무관",
-   "first_seen": "2026-12-01",
-   "new": true
-  },
-  {
-   "id": "jobkorea-50345968",
-   "source": "jobkorea",
-   "공고명": "정부과제 Project Manager",
-   "회사": "빅웨이브로보틱스㈜",
-   "근무지": "서울 강남구 역삼로 (대치동)",
-   "연봉": "회사 내규에 따름",
-   "마감일": "2026-12-11",
-   "deadline": "2026-12-11",
-   "d_day": 10,
-   "자격요건": "경력 3년 이상 · 초대졸 이상",
-   "링크": "https://www.jobkorea.co.kr/Recruit/GI_Read/50345968",
-   "판단": "검토 필요",
-   "한줄평": "검토 필요: 고용형태 공고 확인 필요",
    "first_seen": "2026-12-01",
    "new": true
   },

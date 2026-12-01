@@ -235,11 +235,12 @@ def main() -> int:
         for rec in seen.values():
             rec["result"], rec["comment"] = judge(rec, profile, today)
             counts[rec["result"]] += 1
-            checked += 1
+        checked = len(seen)
         print(f"기록된 공고 {len(seen)}건 재판단")
 
     for job in raw.get("jobs", []):
-        checked += 1
+        if not args.rejudge:
+            checked += 1
         if not job.get("id"):
             job["id"] = f"{job.get('source', 'etc')}-{norm_key(job.get('company', ''), job.get('title', ''))[:60]}"
         key = norm_key(job.get("company", ""), job.get("title", ""))
