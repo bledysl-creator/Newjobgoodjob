@@ -142,6 +142,7 @@
     cursor: pointer; text-decoration: none; white-space: nowrap; }
   .btn.primary { background: var(--grad); border-color: transparent; }
   .btn:hover { filter: brightness(1.03); border-color: var(--b700); }
+  .btn[disabled] { background: var(--b50); border-color: var(--b200); cursor: not-allowed; opacity: .6; filter: none; }
 
   .reader { background: var(--surface); border: 1px solid var(--b200); border-radius: 14px; padding: 22px 24px; margin-top: 14px; }
   .reader h3 { margin: 0 0 4px; font-size: 18px; }
@@ -497,19 +498,75 @@
     $("view").innerHTML = `
       <div class="panel" style="margin-bottom:14px;font-size:14px;line-height:1.7">
         <b>작성 방식</b> · <b>AI 맞춤 작성 요청</b>을 누르면 미리 채워진 GitHub 이슈 창이 열려요. 그대로 제출하면 Claude가 공고를 분석하고
-        내 경력 정보에 맞춰 자기소개서·경력기술서 초안을 써요. 몇 분 뒤 새로고침하면 <b>AI 맞춤 작성 보기</b>가 생겨요. 작성본은 PIN으로 암호화해 저장해요.
+        내 경력 정보에 맞춰 자기소개서·경력기술서 초안을 써요. 몇 분 뒤 새로고침하면 오른쪽 <b>작성 완료 · 내려받기</b>가 켜지고, 누르면 Word 파일(.docx)로 내려받아요. 작성본은 PIN으로 암호화해 저장하고, Word 파일은 이 브라우저 안에서 풀어서 만들어요.
       </div>
       ${list.length ? `<div class="ai-list">${list.map((j) => {
         const st = drafts[j.id] ? drafts[j.id].status : "none";
         return `<div class="ai-item">
           <div class="info"><b>${esc(j["공고명"])}</b><span>${esc(j["회사"])} · ${esc(j["근무지"] || "")} · 마감 ${esc(j["마감일"] || "")}</span></div>
           <span class="state ${st}">${label[st] || esc(st)}</span>
-          ${st === "done"
-            ? `<button class="btn primary" data-read="${esc(j.id)}">AI 맞춤 작성 보기</button><a class="btn" href="${requestUrl(j)}" target="_blank" rel="noopener">다시 쓰기 ↗</a>`
-            : `<a class="btn ${st === "none" ? "primary" : ""}" href="${requestUrl(j)}" target="_blank" rel="noopener">${st === "none" ? "AI 맞춤 작성 요청 ↗" : "다시 요청 ↗"}</a>`}
+          ${st === "done" ? `<button class="btn" data-read="${esc(j.id)}">보기</button>` : ""}
+          <a class="btn ${st === "none" ? "primary" : ""}" href="${requestUrl(j)}" target="_blank" rel="noopener">${st === "none" ? "AI 맞춤 작성 요청 ↗" : st === "done" ? "다시 쓰기 ↗" : "다시 요청 ↗"}</a>
+          <button class="btn ${st === "done" ? "primary" : ""}" data-dl="${esc(j.id)}" ${st === "done" ? "" : 'disabled title="작성이 끝나면 내려받을 수 있어요"'}>작성 완료 · 내려받기 ⬇</button>
         </div>`; }).join("")}</div>` : '<div class="empty">관심공고가 없어요. 맞춤 공고에서 ☆을 먼저 눌러 주세요.</div>'}
       <div id="reader"></div>`;
     $("view").querySelectorAll("[data-read]").forEach((b) => b.addEventListener("click", () => openDraft(b.dataset.read)));
+    $("view").querySelectorAll("[data-dl]:not([disabled])").forEach((b) => b.addEventListener("click", () => downloadDocx(b.dataset.dl)));
+  }
+
+  // ---- Word(.docx) 만들기: 작성본을 브라우저에서 복호화한 뒤 이 기기에서만 파일로 만든다 ----
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(u8) { let c = 0xffffffff; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+  function zip(files) { // 압축 없이(stored) 묶는 최소 zip
+    const parts = [], central = []; let offset = 0;
+    for (const [name, text] of files) {
+      const nm = enc.encode(name), data = enc.encode(text), crc = crc32(data);
+      const lh = new DataView(new ArrayBuffer(30));
+      [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [8, 0, 2], [10, 0, 2], [12, 0x21, 2], [14, crc, 4], [18, data.length, 4], [22, data.length, 4], [26, nm.length, 2], [28, 0, 2]]
+        .forEach(([o, v, n]) => n === 4 ? lh.setUint32(o, v, true) : lh.setUint16(o, v, true));
+      parts.push(new Uint8Array(lh.buffer), nm, data);
+      const ch = new DataView(new ArrayBuffer(46));
+      [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [10, 0, 2], [12, 0, 2], [14, 0x21, 2], [16, crc, 4], [20, data.length, 4], [24, data.length, 4], [28, nm.length, 2],
+       [30, 0, 2], [32, 0, 2], [34, 0, 2], [36, 0, 2], [38, 0, 4], [42, offset, 4]].forEach(([o, v, n]) => n === 4 ? ch.setUint32(o, v, true) : ch.setUint16(o, v, true));
+      central.push(new Uint8Array(ch.buffer), nm);
+      offset += 30 + nm.length + data.length;
+    }
+    const cdSize = central.reduce((a, b) => a + b.length, 0);
+    const end = new DataView(new ArrayBuffer(22));
+    [[0, 0x06054b50, 4], [8, files.length, 2], [10, files.length, 2], [12, cdSize, 4], [16, offset, 4]].forEach(([o, v, n]) => n === 4 ? end.setUint32(o, v, true) : end.setUint16(o, v, true));
+    return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+  }
+  const xesc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
+  function para(text, style) {
+    return `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : ""}<w:r><w:t xml:space="preserve">${xesc(text)}</w:t></w:r></w:p>`;
+  }
+  function buildDocx(job, doc, updated) {
+    const body = [para(`${job["공고명"]}`, "Title"), para(`${job["회사"]} · ${job["근무지"] || ""} · 마감 ${job["마감일"] || ""} · 작성 ${String(updated || "").slice(0, 10)}`)];
+    for (const [k, h] of [["cover", "자기소개서"], ["career", "경력기술서"], ["analysis", "공고 분석"]]) {
+      body.push(para(h, "Heading1"));
+      String(doc[k] || "(내용 없음)").split(/\r?\n/).forEach((line) => body.push(para(line)));
+    }
+    const font = '<w:rFonts w:ascii="Pretendard" w:hAnsi="Pretendard" w:eastAsia="Pretendard" w:cs="Pretendard"/>';
+    const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+    return zip([
+      ["[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+      ["_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+      ["word/_rels/document.xml.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ["word/styles.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr>${font}<w:color w:val="000000"/><w:sz w:val="21"/><w:lang w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="320" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:pPr><w:spacing w:after="120"/></w:pPr><w:rPr><w:b/><w:sz w:val="36"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:pPr><w:keepNext/><w:spacing w:before="360" w:after="120"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:sz w:val="28"/></w:rPr></w:style></w:styles>`],
+      ["word/document.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body.join("")}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1304" w:bottom="1440" w:left="1304" w:header="851" w:footer="992" w:gutter="0"/></w:sectPr></w:body></w:document>`],
+    ]);
+  }
+  async function downloadDocx(id) {
+    const d = drafts[id]; if (!d || d.status !== "done") return;
+    let doc;
+    try { doc = await decrypt(d.enc); } catch (e) { toast("작성본을 열 수 없어요. 잠그기를 누른 뒤 PIN을 다시 넣어 주세요."); return; }
+    const blob = buildDocx(d.job, doc, d.updated);
+    const a = document.createElement("a");
+    const safe = `${d.job["회사"]}_${d.job["공고명"]}`.replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 80);
+    a.href = URL.createObjectURL(blob); a.download = `AI맞춤작성_${safe}.docx`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast("Word 파일을 내려받았어요.");
   }
 
   async function decrypt(encd) {
