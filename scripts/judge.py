@@ -64,6 +64,12 @@ def region_tokens(text: str) -> list[str]:
     return out
 
 
+def region_hits(text: str, regions: list[str]) -> list[str]:
+    """희망 지역 중 text 안에 모든 토큰이 들어 있는 것."""
+    toks = region_tokens(text)
+    return [r for r in regions if r != "재택" and region_tokens(r) and all(t in toks for t in region_tokens(r))]
+
+
 def clean_list(values) -> list[str]:
     return [v.strip() for v in (values or []) if isinstance(v, str) and v.strip() and "입력" not in v]
 
@@ -91,16 +97,20 @@ def judge(job: dict, profile: dict, today: str) -> tuple[str, str]:
     reasons_ok: list[str] = []
     reasons_review: list[str] = []
 
-    # 지역
+    # 지역: 괄호 밖 기본 근무지만 본다. 괄호 안에만 희망 지역이 있으면(조건부·선택 근무지) 검토 필요.
     regions = clean_list(profile.get("regions"))
     if regions:
         remote = any(w in (location + text) for w in ("재택", "원격", "리모트", "Remote", "remote"))
-        loc_norm = region_tokens(location)
-        loc_hit = [r for r in regions if r != "재택" and region_tokens(r) and all(t in loc_norm for t in region_tokens(r))]
+        primary = re.sub(r"\([^)]*\)", " ", location).strip()
+        optional = " ".join(re.findall(r"\(([^)]*)\)", location))
+        loc_hit = region_hits(primary, regions)
+        opt_hit = region_hits(optional, regions)
         if loc_hit:
-            reasons_ok.append(location.split(",")[0].strip() or loc_hit[0])
+            reasons_ok.append(primary.split(",")[0].strip() or loc_hit[0])
         elif remote and "재택" in regions:
             reasons_ok.append("재택 가능")
+        elif opt_hit:
+            reasons_review.append(f"기본 근무지 {primary or UNKNOWN} (희망 지역은 조건부·선택 근무지)")
         elif not location.strip():
             reasons_review.append("근무지 표기 없음")
         elif "전국" in location:
@@ -128,11 +138,19 @@ def judge(job: dict, profile: dict, today: str) -> tuple[str, str]:
         else:
             reasons_ok.append(job.get("experience") or "경력 무관")
 
-    # 고용 형태
+    # 고용 형태: '정규직 전환(가능)'은 정규직이 아니라 전환 조건으로 본다.
     wanted_types = clean_list(profile.get("job_types"))
-    jt = job.get("job_type", "")
-    if wanted_types and jt:
-        if not any(t in jt for t in wanted_types):
+    jt = job.get("job_type", "") or ""
+    if wanted_types:
+        conversion = re.search(r"정규직\s*전환", jt)
+        jt_types = re.sub(r"정규직\s*전환\s*(가능|검토|예정|형)?", " ", jt)
+        if not jt.strip() or UNKNOWN in jt:
+            reasons_review.append("고용형태 공고 확인 필요")
+        elif any(t in jt_types for t in wanted_types):
+            pass
+        elif conversion:
+            reasons_review.append(f"{jt.strip()}로 시작")
+        else:
             return OUT, f"제외: 고용 형태 {jt}"
 
     # 연봉
@@ -216,6 +234,8 @@ def main() -> int:
     if args.rejudge:
         for rec in seen.values():
             rec["result"], rec["comment"] = judge(rec, profile, today)
+            counts[rec["result"]] += 1
+            checked += 1
         print(f"기록된 공고 {len(seen)}건 재판단")
 
     for job in raw.get("jobs", []):
