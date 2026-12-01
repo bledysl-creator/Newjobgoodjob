@@ -1,12 +1,16 @@
 {
  "updated": "2026-12-01",
- "generated_at": "2026-12-01T11:52:40+09:00",
+ "generated_at": "2026-12-01T13:24:30+09:00",
  "profile_ready": true,
  "summary": {
   "fit": 0,
   "review": 0,
   "new_today": 0,
-  "closing_soon": 0
+  "closing_soon": 0,
+  "closing_week": 0,
+  "checked_today": 0,
+  "excluded_today": 0,
+  "seen_total": 0
  },
  "sources": [
   {

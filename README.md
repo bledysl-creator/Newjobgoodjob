@@ -12,6 +12,25 @@ GitHub Actions (07:00 KST)          (09:00 KST: 실패한 수집처만 재수집
 docs/index.html  ← 대시보드
 ```
 
+## 화면 (New Changes!)
+
+- 첫 화면 PIN NUMBER 잠금 → 좌측 메뉴: 통합 대시보드 · 맞춤 공고 · 마감 임박 · 관심공고 · AI맞춤 작성
+- 좌측 하단 자동수집 현황: 초록불 = 수집 성공, 빨간불 = 실패 또는 API 키 없음 (원인 표시)
+- ☆로 관심공고를 담고, "AI 맞춤 작성 요청"으로 자기소개서·경력기술서 초안을 받습니다.
+
+> PIN 잠금은 화면을 가리는 가벼운 장치입니다. 공개 저장소라 `docs/jobs.json` 등 파일은 누구나 볼 수 있습니다.
+> AI 작성본만 PIN으로 암호화해 저장합니다.
+
+## AI 맞춤 작성 설정
+
+Settings → Secrets and variables → Actions에 아래 3개를 넣습니다.
+
+| Secret | 내용 |
+|---|---|
+| `ANTHROPIC_API_KEY` | Claude API 키 ([console.anthropic.com](https://console.anthropic.com/)) |
+| `DASHBOARD_PIN` | 대시보드 PIN (작성본 암호화에 씀, 대시보드 PIN과 같아야 함) |
+| `CAREER_PROFILE` | 내 경력 정보. `config/career_template.md` 양식대로 써서 Secret에만 넣고, 저장소 파일에는 쓰지 않습니다 |
+
 ## 처음 설정 (순서대로)
 
 1. **내 조건 입력**: `config/profile.json`과 `CLAUDE.md` 2번 표를 채우고 `"설정완료": true`로 바꿉니다.
