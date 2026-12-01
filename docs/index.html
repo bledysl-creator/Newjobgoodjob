@@ -40,6 +40,8 @@
   .gate-card button { margin-top: 14px; width: 100%; padding: 13px; border: 0; border-radius: 12px; background: var(--grad);
     font-size: 16px; font-weight: 700; cursor: pointer; }
   .gate-card button:hover { filter: brightness(1.04); }
+  .gate-card label.remember { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 13px; font-weight: 500; letter-spacing: 0; cursor: pointer; }
+  .gate-card label.remember input { width: 16px; height: 16px; accent-color: var(--b700); margin: 0; }
   .gate-err { min-height: 20px; margin-top: 10px; font-size: 13px; }
   .gate-card.shake { animation: shake .35s; }
   @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
@@ -177,6 +179,7 @@
     </div>
     <label for="pin">PIN NUMBER</label>
     <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" autofocus>
+    <label class="remember"><input type="checkbox" id="remember"> 이 기기에서 PIN 기억하기</label>
     <button type="submit">열기</button>
     <div class="gate-err" id="gateErr" role="alert"></div>
   </form>
@@ -245,12 +248,36 @@
   // ---------------- PIN 잠금 ----------------
   async function sha256(text) { return hex(await crypto.subtle.digest("SHA-256", enc.encode(text))); }
   function unlock() { document.body.classList.add("unlocked"); start(); }
+
+  // PIN 기억하기: PIN 원문이 아니라 다시 꺼낼 수 없는(non-extractable) 암호 키 객체를 IndexedDB에 둔다.
+  // 그 키로 AI 작성본을 열 수 있고, 잠그기를 누르면 지운다.
+  let pinKey = null;
+  const toKey = (pin) => crypto.subtle.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveKey"]);
+  function idb(mode, fn) {
+    return new Promise((resolve) => {
+      if (!window.indexedDB) return resolve(null);
+      const req = indexedDB.open("new-changes", 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("keys");
+      req.onerror = () => resolve(null);
+      req.onsuccess = () => {
+        try {
+          const tx = req.result.transaction("keys", mode); const r = fn(tx.objectStore("keys"));
+          tx.oncomplete = () => resolve(r && "result" in r ? r.result : null); tx.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      };
+    });
+  }
+  const savePinKey = (k, slot) => idb("readwrite", (st) => st.put(k, slot));
+  const loadPinKey = (slot) => idb("readonly", (st) => st.get(slot));
+  const forgetPinKey = () => idb("readwrite", (st) => { st.delete("pin"); st.delete("session"); });
   $("gateForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const pin = $("pin").value.trim();
     if (!window.crypto || !crypto.subtle) { $("gateErr").textContent = "이 브라우저에서는 잠금을 풀 수 없어요 (https 주소로 열어 주세요)."; return; }
     if (await sha256("new-changes|" + pin) === PIN_HASH) {
-      sessionStorage.setItem("nc_pin", pin);   // 탭을 닫으면 지워짐. AI 작성본을 여는 데도 씀
+      pinKey = await toKey(pin);
+      sessionStorage.setItem("nc_unlocked", "1");             // 이 탭에서만 유지
+      await savePinKey(pinKey, $("remember").checked ? "pin" : "session");
       $("gateErr").textContent = "";
       unlock();
     } else {
@@ -259,7 +286,8 @@
       const c = $("gateForm"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
     }
   });
-  $("lockBtn").addEventListener("click", () => { sessionStorage.removeItem("nc_pin"); location.hash = ""; location.reload(); });
+  $("lockBtn").title = "잠그고, 이 기기에 기억된 PIN도 지워요";
+  $("lockBtn").addEventListener("click", async () => { sessionStorage.removeItem("nc_unlocked"); await forgetPinKey(); location.hash = ""; location.reload(); });
 
   // ---------------- 데이터 ----------------
   let data, drafts, started = false;
@@ -484,8 +512,8 @@
     $("view").querySelectorAll("[data-read]").forEach((b) => b.addEventListener("click", () => openDraft(b.dataset.read)));
   }
 
-  async function decrypt(encd, pin) {
-    const keyMat = await crypto.subtle.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveKey"]);
+  async function decrypt(encd) {
+    const keyMat = pinKey;
     const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(encd.salt), iterations: encd.iter, hash: "SHA-256" },
       keyMat, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
     const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(encd.iv) }, key, b64(encd.ct));
@@ -495,7 +523,7 @@
     const d = drafts[id]; const box = $("reader");
     box.innerHTML = '<div class="reader">불러오는 중…</div>';
     let doc;
-    try { doc = await decrypt(d.enc, sessionStorage.getItem("nc_pin") || ""); }
+    try { doc = await decrypt(d.enc); }
     catch (e) { box.innerHTML = '<div class="reader">작성본을 열 수 없어요. 잠그기를 누른 뒤 PIN을 다시 넣어 주세요.</div>'; return; }
     const tabs = [["cover", "자기소개서"], ["career", "경력기술서"], ["analysis", "공고 분석"]];
     box.innerHTML = `<div class="reader">
@@ -512,7 +540,11 @@
     box.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  if (sessionStorage.getItem("nc_pin")) unlock();   // 이 탭에서 이미 PIN을 넣었으면 바로 열기
+  // 이 탭에서 이미 PIN을 넣었거나, 이 기기에 PIN을 기억해 뒀으면 바로 열기
+  (async () => {
+    const k = (sessionStorage.getItem("nc_unlocked") && await loadPinKey("session")) || await loadPinKey("pin");
+    if (k) { pinKey = k; unlock(); }
+  })();
 })();
 </script>
 </body>
