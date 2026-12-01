@@ -27,8 +27,8 @@
       "id": "manual",
       "name": "직접 수집",
       "status": "ok",
-      "count": 7,
-      "note": "12/1 Claude가 공개 공고 페이지를 하나씩 확인 (사람인·잡코리아 재게시 포함)"
+      "count": 8,
+      "note": "12/1 Claude가 공개 공고 페이지를 하나씩 확인 (사람인·잡코리아 재게시 포함, JIN님 추가 1건)"
     }
   ],
   "jobs": [
@@ -171,6 +171,26 @@
       "deadline": "2026-12-26",
       "deadline_text": "2026-12-26",
       "url": "https://freehire.me/jobs/ju-pissien-peurojegteu-saeob-gwanri-jeonggyujig-caeyong-ju-pissien-rljrohf3"
+    },
+    {
+      "id": "jobkorea-50345968",
+      "source": "jobkorea",
+      "title": "정부과제 Project Manager",
+      "company": "빅웨이브로보틱스㈜",
+      "location": "서울 강남구 (역삼로, 대치동)",
+      "salary": "회사 내규에 따름",
+      "salary_min": null,
+      "experience": "경력 3년 이상",
+      "exp_kind": "career",
+      "exp_min": 3,
+      "exp_max": null,
+      "education": "초대졸 이상",
+      "job_type": "",
+      "keywords": "정부과제, 과제관리",
+      "posted": null,
+      "deadline": "2026-12-11",
+      "deadline_text": "2026-12-11",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50345968"
     }
   ]
 }
