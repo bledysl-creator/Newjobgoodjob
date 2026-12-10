@@ -198,9 +198,17 @@ GitHub Actions의 예약 실행은 붐비는 시간에 몇 분~수십 분 늦게
 
 - 브랜치와 PR: Codex는 main에 바로 올리지 않는다. 작업마다 `codex/<작업명>` 브랜치를 만들고 PR을 연다. Claude는 `claude/<작업명>` 브랜치를 쓰거나, 사용자가 맡긴 데이터 갱신·배포는 main에 바로 올린다.
 - 대표 반영: Claude가 Codex의 PR을 검토해 main에 합치고 배포한다. 검토할 때는 이 문서의 판단 기준, 개인정보 규칙, 디자인 규칙을 지켰는지 본다.
+- 역할: **Claude가 Codex의 상사다.** Claude가 일을 지시하고, Codex가 만든 결과물(특히 사용자에 대한 자료)을 Claude가 검토·수정하고 최종 승인한다. Codex의 결과물은 Claude의 승인 전에는 main·대시보드에 반영하지 않는다.
+- 지원서류 준비 흐름 (공고 지원 전 제출 서류): 자세한 단계와 검토 기준은 `tasks/README.md`.
+  1. 지시: Claude가 `tasks/<YYYYMMDD>-<공고ID>.md`(양식 `tasks/TEMPLATE.md`, `status: todo`)를 main에 올린다. 마감 5일 전까지 승인되도록 `due`를 잡는다.
+  2. 초안: 사용자가 Codex에게 "tasks 다음 작업 해줘"라고 하면 Codex가 `status: todo` 중 마감이 가장 빠른 지시서를 맡아, 초안을 `scripts/seal.py encrypt`로 암호화해 `tasks/out/<작업ID>.codex.enc.json`에 넣고 `codex/<작업ID>` 브랜치 PR을 연다 (`status: codex-done`).
+  3. 검토: Claude가 `scripts/seal.py decrypt`로 저장소 밖에서 열어 사실(`CAREER_PROFILE`)·공고 맞춤·분량·문장을 확인하고 직접 고친다. 크게 빠지면 PR에 위치만 적어 `changes-requested`로 돌려보낸다.
+  4. 승인: Claude가 `scripts/seal.py publish`로 최종본을 대시보드 AI맞춤 작성에 암호화해 올리고(`status: approved`) PR을 main에 합친다.
+  5. 완료 보고·메일: Claude 앱 프로젝트 스레드에 완료를 알리고, `scripts/seal.py docx`로 만든 최종 .docx를 사용자 본인 메일(Claude가 프로젝트 정보로 아는 주소)로만 보낸 뒤 `status: sent`. 이 저장소에 메일 주소를 적지 않는다. 다른 사람·기업에는 보내지 않는다.
+  - Claude는 정해진 시간마다 열린 `codex/` PR을 확인해 검토를 시작한다.
 - 분업(기본값):
-  - Codex: 공고 후보 찾기와 상세 확인, 자기소개서·경력기술서 1차 초안
-  - Claude: 판단 규칙(`scripts/judge.py`), 대시보드(`docs/index.html`), 초안 검토와 사실 확인, 암호화 업로드, 최종 배포
+  - Codex: 공고 후보 찾기와 상세 확인, 자기소개서·경력기술서 1차 초안 (Claude의 지시서대로)
+  - Claude: 작업 지시, 판단 규칙(`scripts/judge.py`), 대시보드(`docs/index.html`), 초안 검토·수정과 사실 확인, 최종 승인, 암호화 업로드, 최종 배포, 완료 보고와 메일 발송
   - 사용자가 다르게 정하면 그대로 따른다.
 - 같은 파일 동시 수정 피하기: `data/seen_jobs.json`, `docs/jobs.json`, `docs/jobs.js`, `docs/drafts.*`는 `scripts/judge.py`·`scripts/draft.py`나 Claude만 고친다. Codex는 새 공고를 `data/raw/<날짜>-codex.json`에 넣고 PR로 올린다.
 - 개인정보: 경력 자료, 이력서, 자기소개서 원문을 저장소 파일·PR 본문·이슈·커밋 메시지에 평문으로 남기지 않는다. 경력 정보는 Codex 환경의 비밀값이나 GitHub Secret `CAREER_PROFILE`로만 쓴다. 작성본은 `scripts/draft.py`의 `encrypt`(PIN)로 암호화한 것만 올린다.
@@ -222,3 +230,5 @@ GitHub Actions의 예약 실행은 붐비는 시간에 몇 분~수십 분 늦게
 | `.github/workflows/ai-draft.yml` | `[AI작성]` 이슈가 열리면 초안 작성 |
 | `config/career_template.md` | `CAREER_PROFILE` Secret에 넣을 경력 정보 양식 (실제 정보는 넣지 않음) |
 | `AGENTS.md` | Codex용 안내. 규칙 원본은 이 CLAUDE.md |
+| `tasks/` | Claude→Codex 지원서류 작업 지시서 (`README.md` 흐름·검토 기준, `TEMPLATE.md` 양식, `out/` 암호화 초안) |
+| `scripts/seal.py` | 초안 암호화·복호화, 승인본 대시보드 반영, 메일용 .docx 만들기 |
