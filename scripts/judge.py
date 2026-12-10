@@ -228,6 +228,14 @@ def main() -> int:
         raw = {"mode": "missing", "sources": [], "jobs": []}
     raw = raw or {"mode": "rejudge", "sources": [], "jobs": []}
 
+    # 직접 수집(CLAUDE.md 3번) 원자료는 <날짜>-manual.json 에 따로 둔다.
+    # 07:00 자동 수집이 <날짜>.json 을 덮어써도 직접 수집 결과가 지워지지 않게 하기 위함.
+    manual_raw = load_json(ROOT / f"data/raw/{today}-manual.json", None)
+    if manual_raw and not args.retry and not args.rejudge:
+        raw = {**raw, "jobs": raw.get("jobs", []) + manual_raw.get("jobs", []),
+               "sources": [s for s in raw.get("sources", []) if s.get("id") != "manual"]
+               + [s for s in manual_raw.get("sources", []) if s.get("id") == "manual"]}
+
     counts = {FIT: 0, REVIEW: 0, OUT: 0}
     checked = 0
 
