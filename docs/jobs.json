@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-11",
- "generated_at": "2026-12-11T10:35:41+09:00",
+ "generated_at": "2026-12-11T20:17:15+09:00",
  "profile_ready": true,
  "summary": {
   "fit": 14,
@@ -13,6 +13,27 @@
   "seen_total": 47
  },
  "sources": [
+  {
+   "id": "saramin",
+   "name": "사람인",
+   "status": "off",
+   "count": 0,
+   "note": "키 미설정 (SARAMIN_API_KEY)"
+  },
+  {
+   "id": "work24",
+   "name": "고용24",
+   "status": "off",
+   "count": 0,
+   "note": "키 미설정 (WORK24_API_KEY)"
+  },
+  {
+   "id": "jobkorea",
+   "name": "잡코리아",
+   "status": "off",
+   "count": 0,
+   "note": "키 미설정 (JOBKOREA_API_URL)"
+  },
   {
    "id": "manual",
    "name": "직접 수집",
