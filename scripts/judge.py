@@ -182,6 +182,17 @@ def qualification(job: dict) -> str:
     return " · ".join(parts) if parts else UNKNOWN
 
 
+def origin_url(rec: dict) -> str:
+    """원문 공고 주소. origin_url 이 있으면 그것, freehire 재게시본이면 freehire의 원문 이동 주소(누르면 사람인·잡코리아 원문으로 넘어감)."""
+    if rec.get("origin_url"):
+        return rec["origin_url"]
+    url = rec.get("url") or ""
+    m = re.match(r"https://freehire\.me/jobs/([^/?#]+)", url)
+    if m:
+        return f"https://freehire.me/api/v1/go/{m.group(1)}?src=web"
+    return url
+
+
 def to_card(rec: dict, today: str) -> dict:
     deadline = rec.get("deadline")
     return {
@@ -196,6 +207,8 @@ def to_card(rec: dict, today: str) -> dict:
         "d_day": days_until(deadline, today),
         "자격요건": qualification(rec),
         "링크": rec.get("url") or "",
+        "원문": origin_url(rec),
+        "원문출처": rec.get("origin") or "",
         "판단": rec["result"],
         "한줄평": rec["comment"],
         "first_seen": rec.get("first_seen"),

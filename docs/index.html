@@ -142,6 +142,8 @@
     cursor: pointer; text-decoration: none; white-space: nowrap; }
   .btn.primary { background: var(--grad); border-color: transparent; }
   .btn:hover { filter: brightness(1.03); border-color: var(--b700); }
+  .btn.ghost { border-color: var(--b200); }
+  .card .row.links { gap: 8px; margin-top: 4px; } .card .row.links .btn { padding: 6px 12px; font-size: 13px; text-decoration: none; color: #000; }
   .btn[disabled] { background: var(--b50); border-color: var(--b200); cursor: not-allowed; opacity: .6; filter: none; }
 
   .reader { background: var(--surface); border: 1px solid var(--b200); border-radius: 14px; padding: 22px 24px; margin-top: 14px; }
@@ -370,8 +372,8 @@
     return `<span class="dday${j.d_day <= 3 ? " soon" : ""}">${label}</span><span>(${esc(String(j.deadline).slice(5).replace("-", "/"))})</span>`;
   }
   function card(j) {
-    const on = !!favs()[j.id]; const url = safeUrl(j["링크"]);
-    const title = url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(j["공고명"])}</a>` : esc(j["공고명"]);
+    const on = !!favs()[j.id]; const url = safeUrl(j["링크"]); const origin = safeUrl(j["원문"] || j["링크"]);
+    const title = origin ? `<a href="${esc(origin)}" target="_blank" rel="noopener noreferrer">${esc(j["공고명"])}</a>` : esc(j["공고명"]);
     return `<article class="card">
       <button class="star" data-star="${esc(j.id)}" aria-pressed="${on}" title="${on ? "관심공고에서 빼기" : "관심공고로 담기"}" aria-label="관심공고">
         <svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></button>
@@ -381,6 +383,7 @@
       <div class="row"><span>💰 ${esc(j["연봉"])}</span><span>🗓 ${ddayHtml(j)}</span></div>
       <div class="row"><span>${esc(j["자격요건"])}</span></div>
       <div class="comment">${esc(j["한줄평"])}</div>
+      ${origin ? `<div class="row links"><a class="btn" href="${esc(origin)}" target="_blank" rel="noopener noreferrer">${esc(j["원문출처"] ? j["원문출처"] + " 원문 보기" : "원문 보기")} ↗</a>${url && url !== origin ? `<a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener noreferrer">요약 페이지 ↗</a>` : ""}</div>` : ""}
     </article>`;
   }
   function bindStars(root) {
@@ -391,7 +394,7 @@
     const j = data.jobs.find((x) => x.id === id) || f[id];
     if (f[id]) { delete f[id]; saveFavs(f); btn.setAttribute("aria-pressed", "false"); toast("관심공고에서 뺐어요."); }
     else if (j) {
-      const keep = ["공고명", "회사", "근무지", "연봉", "마감일", "deadline", "d_day", "링크", "자격요건", "판단", "한줄평", "source"];
+      const keep = ["공고명", "회사", "근무지", "연봉", "마감일", "deadline", "d_day", "링크", "원문", "원문출처", "자격요건", "판단", "한줄평", "source"];
       f[id] = { id, saved_at: new Date().toISOString() };
       keep.forEach((k) => { f[id][k] = j[k]; });
       saveFavs(f); btn.setAttribute("aria-pressed", "true");
