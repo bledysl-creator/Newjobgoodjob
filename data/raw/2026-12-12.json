@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-12",
+ "mode": "daily",
+ "collected_at": "2026-12-12T20:39:17+09:00",
+ "sources": [
+  {
+   "id": "saramin",
+   "name": "사람인",
+   "status": "off",
+   "count": 0,
+   "note": "키 미설정 (SARAMIN_API_KEY)"
+  },
+  {
+   "id": "work24",
+   "name": "고용24",
+   "status": "off",
+   "count": 0,
+   "note": "키 미설정 (WORK24_API_KEY)"
+  },
+  {
+   "id": "jobkorea",
+   "name": "잡코리아",
+   "status": "off",
+   "count": 0,
+   "note": "키 미설정 (JOBKOREA_API_URL)"
+  }
+ ],
+ "jobs": []
+}
