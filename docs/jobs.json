@@ -1,16 +1,16 @@
 {
  "updated": "2026-12-16",
- "generated_at": "2026-12-16T03:46:40+09:00",
+ "generated_at": "2026-12-16T08:09:22+09:00",
  "profile_ready": true,
  "summary": {
-  "fit": 18,
+  "fit": 19,
   "review": 8,
-  "new_today": 0,
+  "new_today": 1,
   "closing_soon": 4,
   "closing_week": 7,
-  "checked_today": 0,
-  "excluded_today": 0,
-  "seen_total": 66
+  "checked_today": 4,
+  "excluded_today": 3,
+  "seen_total": 70
  },
  "sources": [
   {
@@ -33,6 +33,13 @@
    "status": "off",
    "count": 0,
    "note": "키 미설정 (JOBKOREA_API_URL)"
+  },
+  {
+   "id": "manual",
+   "name": "직접 수집",
+   "status": "ok",
+   "count": 4,
+   "note": "12/16 오전 8시 Claude가 공개 공고 페이지를 하나씩 확인 (사람인·잡코리아 재게시)"
   },
   {
    "id": "linkareer",
@@ -68,6 +75,7 @@
   }
  ],
  "runs": [
+  "2026-12-16 | 4 | 꼭 맞음 1 | 검토 필요 0 | 제외 3 | 없음",
   "2026-12-16 9시 재수집 | 재수집할 곳 없음 | - | - | - | -",
   "2026-12-16 | 0 | 꼭 맞음 0 | 검토 필요 0 | 제외 0 | 없음",
   "2026-12-15 | 4 | 꼭 맞음 1 | 검토 필요 1 | 제외 2 | 없음",
@@ -80,8 +88,7 @@
   "2026-12-12 9시 재수집 | 재수집할 곳 없음 | - | - | - | -",
   "2026-12-12 | 8 | 꼭 맞음 0 | 검토 필요 0 | 제외 0 | 없음",
   "2026-12-12 | 8 | 꼭 맞음 2 | 검토 필요 2 | 제외 3 | 없음",
-  "2026-12-11 9시 재수집 | 재수집할 곳 없음 | - | - | - | -",
-  "2026-12-11 | 10 | 꼭 맞음 0 | 검토 필요 0 | 제외 0 | 없음"
+  "2026-12-11 9시 재수집 | 재수집할 곳 없음 | - | - | - | -"
  ],
  "jobs": [
   {
@@ -140,6 +147,25 @@
    "한줄평": "꼭 맞음: 키워드 '경영지원', 서울 서초구 강남대로 311, 경력무관",
    "first_seen": "2026-12-10",
    "new": false
+  },
+  {
+   "id": "manual-7rm27a4w",
+   "source": "manual",
+   "공고명": "정부지원 사업관리 담당자(경력) 채용",
+   "회사": "㈜에즈웰에이아이",
+   "근무지": "서울 강남구 논현로134길 10 (논현동)",
+   "연봉": "공고에 없음",
+   "마감일": "2026-12-24",
+   "deadline": "2026-12-24",
+   "d_day": 8,
+   "자격요건": "경력 (연차 공고에 없음) · 공고에 없음 · 정규직",
+   "링크": "https://freehire.me/jobs/jeongbujiweon-saeobgwanri-damdangja-gyeongryeog-caeyong-ju-ejeuweleiai-7rm27a4w",
+   "원문": "https://freehire.me/api/v1/go/jeongbujiweon-saeobgwanri-damdangja-gyeongryeog-caeyong-ju-ejeuweleiai-7rm27a4w?src=web",
+   "원문출처": "잡코리아",
+   "판단": "꼭 맞음",
+   "한줄평": "꼭 맞음: 키워드 '사업관리', 서울 강남구 논현로134길 10, 경력 (연차 공고에 없음)",
+   "first_seen": "2026-12-16",
+   "new": true
   },
   {
    "id": "manual-bg4pesqe",
