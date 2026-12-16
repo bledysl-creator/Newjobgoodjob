@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-17",
+ "mode": "manual",
+ "sources": [
+  {
+   "id": "manual",
+   "name": "직접 수집",
+   "status": "ok",
+   "count": 2,
+   "note": "12/17 오전 8시 Claude가 공개 공고 페이지를 하나씩 확인 (사람인·잡코리아 재게시)"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "manual-3ed4ifdd",
+   "source": "manual",
+   "title": "정부과제 PM / PL 기획·수행 담당자 모집",
+   "company": "㈜크랜베리(Cranberry)",
+   "location": "서울 금천구 가산디지털1로 225",
+   "salary": "공고에 없음",
+   "salary_min": null,
+   "experience": "경력 (연차 공고에 없음)",
+   "exp_kind": "career",
+   "exp_min": null,
+   "exp_max": null,
+   "education": "공고에 없음",
+   "job_type": "정규직",
+   "keywords": "정부과제, 과제 기획, PM",
+   "posted": "2026-11-06",
+   "deadline": "2026-12-31",
+   "deadline_text": "2026-12-31",
+   "url": "https://freehire.me/jobs/jeongbugwaje-pm-pl-gihoeg-suhaeng-damdangja-mojib-ju-keuraenberi-cranberry-3ed4ifdd",
+   "origin": "잡코리아"
+  },
+  {
+   "id": "manual-pylbn76j",
+   "source": "manual",
+   "title": "R&D Project Manager (정부지원사업 기획·관리)",
+   "company": "(주)시크한",
+   "location": "서울 관악구",
+   "salary": "공고에 없음",
+   "salary_min": null,
+   "experience": "경력 5년 이상",
+   "exp_kind": "career",
+   "exp_min": 5,
+   "exp_max": null,
+   "education": "초대졸 이상",
+   "job_type": "정규직",
+   "keywords": "정부지원사업, 사업기획, 사업관리",
+   "posted": "2026-12-04",
+   "deadline": "2027-01-02",
+   "deadline_text": "2027-01-02",
+   "url": "https://freehire.me/jobs/r-amp-d-project-manager-jeongbujiweonsaeob-gihoeg-gwanri-ju-sikeuhan-pylbn76j",
+   "origin": "사람인"
+  }
+ ]
+}
