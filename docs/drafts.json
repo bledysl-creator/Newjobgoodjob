@@ -95,7 +95,7 @@
    "requested_at": "2026-12-18T11:42:09+09:00",
    "updated": "2026-12-18T11:42:09+09:00",
    "status": "done",
-   "model": "Codex 초안 + Claude 검토",
+   "model": "Claude 작성·검토",
    "error": null,
    "enc": {
     "alg": "PBKDF2-SHA256/AES-256-GCM",

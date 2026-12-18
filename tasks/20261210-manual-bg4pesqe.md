@@ -1,7 +1,7 @@
 ---
 task_id: 20261210-manual-bg4pesqe
 job_id: manual-bg4pesqe
-status: approved
+status: sent
 assigned: claude (Codex 미연결로 사용자 요청에 따라 대신 작성)
 due: 2026-12-19
 deadline: 2026-12-25
