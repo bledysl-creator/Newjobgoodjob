@@ -1,8 +1,8 @@
 ---
 task_id: 20261210-manual-bg4pesqe
 job_id: manual-bg4pesqe
-status: todo
-assigned: codex
+status: approved
+assigned: claude (Codex 미연결로 사용자 요청에 따라 대신 작성)
 due: 2026-12-19
 deadline: 2026-12-25
 title: "정부 R&D 과제 기획·관리 담당자"
@@ -33,4 +33,5 @@ url: https://freehire.me/jobs/jeongbu-r-amp-d-gwaje-gihoeg-gwanri-damdangja-ju-i
 - 스타트업·중소기업이라면(추정) 총무·경영지원 겸무 경험도 한 문단 넣는다.
 
 ## 검토 기록 (Claude)
-- 
+- 2026-12-18: Codex 환경 미설정으로 Claude가 초안 작성(사용자 승인). 경력 자료 대조, 공고 키워드(IRIS·RCMS, 협약·정산) 앞배치, 자기소개서 약 1,500자. `[확인 필요]` 6곳은 사용자에게 확인 요청.
+- 승인본을 대시보드 AI맞춤 작성에 암호화 반영. 최종 파일은 사용자 본인 메일로 발송.
