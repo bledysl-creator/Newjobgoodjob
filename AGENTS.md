@@ -18,6 +18,7 @@ Claude가 Codex의 상사다. Codex는 Claude가 `tasks/`에 남긴 작업 지�
 ## "tasks 다음 작업 해줘"를 들으면 (공고 조사와 서류 뼈대)
 
 경력 정보나 PIN은 필요 없다. 자세한 흐름·형식은 `tasks/README.md`.
+"tasks 전부 해줘"(또는 "5개 해줘")라고 하면 아래 1~4를 마감이 빠른 순서로 여러 번 한다. 지시서마다 브랜치와 PR을 따로 만든다. 한 번에 최대 5개.
 
 1. `tasks/*.md` 중 `status: todo`(없으면 `changes-requested`)이고 `deadline`이 가장 빠른 지시서 하나를 고른다. 없으면 "할 일 없음"이라고 답하고 끝낸다.
 2. `codex/<작업ID>` 브랜치를 만든다. `changes-requested`면 기존 브랜치와 PR 댓글의 고칠 점을 이어서 본다.

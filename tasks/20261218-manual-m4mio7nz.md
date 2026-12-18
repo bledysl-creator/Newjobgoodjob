@@ -1,0 +1,36 @@
+---
+task_id: 20261218-manual-m4mio7nz
+job_id: manual-m4mio7nz
+status: todo
+assigned: codex
+due: 2026-12-26
+deadline: 2026-12-31
+title: "정부R&D 과제 사업 기획/제안/운영자"
+company: "한국딥러닝(주)"
+url: https://freehire.me/api/v1/go/jeongbur-amp-d-gwaje-saeob-gihoeg-jean-unyeongja-hangugdibreoning-ju-m4mio7nz?src=web
+---
+
+# 한국딥러닝(주) · 정부R&D 과제 사업 기획/제안/운영자 지원서류
+
+## 공고 정보 (공개된 내용만)
+- 근무지: 서울 서초구 강남대로89길 30
+- 경력·학력·고용 형태: 경력 1년 이상 (정부 R&D 사업 제안) · 공고에 없음 · 정규직
+- 연봉: 면접 후 결정
+- 직무 키워드: 정부R&D, 사업기획, 과제 제안서, RFP 분석
+- 마감일: 2026-12-31
+- 원문 링크: https://freehire.me/api/v1/go/jeongbur-amp-d-gwaje-saeob-gihoeg-jean-unyeongja-hangugdibreoning-ju-m4mio7nz?src=web (사람인)
+- 요약 페이지: https://freehire.me/jobs/jeongbur-amp-d-gwaje-saeob-gihoeg-jean-unyeongja-hangugdibreoning-ju-m4mio7nz
+
+## 할 일 (Codex, 경력 정보·PIN 필요 없음)
+1. 공고 상세 페이지를 한 번 열어 담당 업무·자격요건·우대사항·전형·접수 양식·자기소개서 문항(글자수)을 확인한다. 사람인·잡코리아 검색 목록 페이지는 열지 않는다. 못 열면 "열어 볼 수 없었음"으로 적는다.
+2. 회사 공개 자료(홈페이지, 보도자료, 정부과제 수행 이력 등)를 조사한다. 출처 링크를 단다.
+3. `tasks/README.md` "Codex 결과물 형식"대로 `tasks/out/20261218-manual-m4mio7nz.codex.md`를 쓴다. 사용자 개인 정보는 쓰지 않는다.
+4. 이 파일의 `status`를 `codex-done`으로 바꾼다.
+5. `codex/20261218-manual-m4mio7nz` 브랜치로 PR을 연다. PR 본문: 확인한 페이지, 열지 못한 페이지, 자기소개서 문항·글자수.
+
+## 중점 (Claude 지시)
+- 정부 R&D·지원사업 관련 공고다. 담당 업무가 기획·제안(수주) 쪽인지, 협약·집행·정산(운영) 쪽인지 구분해서 적는다. 사용하는 과제관리 시스템(IRIS·RCMS·이지바로·SMTECH 등)이 적혀 있으면 모두 적는다.
+- 회사의 사업 분야, 주력 제품·기술, 최근 투자·정부과제 이력을 공개 자료로 조사한다.
+
+## 검토 기록 (Claude)
+- 
