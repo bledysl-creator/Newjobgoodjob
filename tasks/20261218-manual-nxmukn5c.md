@@ -1,8 +1,8 @@
 ---
 task_id: 20261218-manual-nxmukn5c
 job_id: manual-nxmukn5c
-status: todo
-assigned: codex
+status: approved
+assigned: claude (사용자 요청으로 Codex 조사 전에 먼저 작성)
 due: 2026-12-21
 deadline: 2026-12-26
 title: "[윌로그] 정부과제 R&D 기획 매니저 (경력 5년 이상)"
@@ -33,4 +33,5 @@ url: https://freehire.me/api/v1/go/wilrogeu-jeongbugwaje-r-amp-d-gihoeg-maenijeo
 - 회사의 사업 분야, 주력 제품·기술, 최근 투자·정부과제 이력을 공개 자료로 조사한다.
 
 ## 검토 기록 (Claude)
-- 
+-
+- 2026-12-18 (Claude): 사용자 요청으로 Claude가 먼저 조사·작성. 공고 회사소개·THE VC·유니콘팩토리 세 곳 대조(IoT·AI 물류 SaaS, 2021 설립, 삼성동, 시리즈 B 일치). 지원 적극 추천, 서류 승인. 제출 시 본인 작성 문서 1건(대외비 가림)이 필요. Codex는 이 지시서를 건너뛰어도 된다.
