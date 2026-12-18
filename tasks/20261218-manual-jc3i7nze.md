@@ -1,7 +1,7 @@
 ---
 task_id: 20261218-manual-jc3i7nze
 job_id: manual-jc3i7nze
-status: codex-done
+status: skipped
 assigned: codex
 due: 2026-12-19
 deadline: 2026-12-23
@@ -34,4 +34,5 @@ url: https://freehire.me/api/v1/go/ju-bcdenc-ai-deuron-robos-jeongbugwaje-ibcal-
 - 회사의 사업 분야, 주력 제품·기술, 최근 투자·정부과제 이력을 공개 자료로 조사한다.
 
 ## 검토 기록 (Claude)
-- 
+-
+- 2026-12-18 (Claude): Codex 조사 확인. 지원 비추천 → 서류 작성 안 함. 이유: 원공고는 12-03 조기 마감, 후속 공고(~2027-01-02) 근무지가 경기 양주(강남 삼성동은 AI 우대자만 선택, 후속 공고에선 확인 못 함), 업무가 나라장터·스타빌 입찰 중심이라 경력과 거리가 있음. 강남 근무가 확정되면 다시 검토.

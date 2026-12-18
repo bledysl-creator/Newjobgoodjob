@@ -1,7 +1,7 @@
 ---
 task_id: 20261218-manual-34efkohp
 job_id: manual-34efkohp
-status: codex-done
+status: approved
 assigned: codex
 due: 2026-12-19
 deadline: 2026-12-23
@@ -34,4 +34,5 @@ url: https://freehire.me/api/v1/go/peolseuweibeu-gyeongyeongjiweon-damdangja-cae
 - 회사의 사업 분야, 주력 제품·기술, 최근 투자·정부과제 이력을 공개 자료로 조사한다.
 
 ## 검토 기록 (Claude)
-- 
+-
+- 2026-12-18 (Claude): THE VC로 교차검증(제품 퍼스·직원 6명 일치, 설립 2023.08·본사 성남은 추가 확인). 우대사항과 경력이 거의 다 맞고 근무지 서초라 지원 추천. 서류 완성·승인.

@@ -1,7 +1,7 @@
 ---
 task_id: 20261218-manual-fanxll26
 job_id: manual-fanxll26
-status: codex-done
+status: skipped
 assigned: codex
 due: 2026-12-19
 deadline: 2026-12-20
@@ -34,4 +34,5 @@ url: https://freehire.me/api/v1/go/ju-nobapipeuti-gyeongryeog-gyeongyeongjiweon-
 - 회사의 사업 분야, 주력 제품·기술, 최근 투자·정부과제 이력을 공개 자료로 조사한다.
 
 ## 검토 기록 (Claude)
-- 
+-
+- 2026-12-18 (Claude): Codex 조사 확인. 지원 비추천 → 서류 작성 안 함. 이유: 현재 근무지가 강서구 마곡(희망 지역 아님, 강남 이전은 2027.02 '예정'), 행사 대행사 총무 전담이라 과제·사업기획 경력을 거의 쓰지 못함, 마감 12-20으로 촉박. 회사 교차검증은 지원하지 않기로 해 생략(검색으로 공식 자료 외 2차 출처 못 찾음).
