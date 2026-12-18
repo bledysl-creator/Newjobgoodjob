@@ -1,7 +1,7 @@
 ---
 task_id: 20261218-manual-pa4lyrz4
 job_id: manual-pa4lyrz4
-status: todo
+status: codex-done
 assigned: codex
 due: 2026-12-23
 deadline: 2026-12-28
