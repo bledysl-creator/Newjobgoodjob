@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-19",
+ "mode": "manual",
+ "sources": [
+  {
+   "id": "manual",
+   "name": "직접 수집",
+   "status": "ok",
+   "count": 1,
+   "note": "12/19 오전 8시 Claude가 공개 공고 페이지를 하나씩 확인 (사람인·잡코리아 재게시)"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "manual-z5owmxyu",
+   "source": "manual",
+   "title": "[전략기획실] 사업기획 · 정부과제 ·특허/인증 담당",
+   "company": "예진(주)",
+   "location": "서울 송파구",
+   "salary": "공고에 없음",
+   "salary_min": null,
+   "experience": "경력 3년 이상",
+   "exp_kind": "career",
+   "exp_min": 3,
+   "exp_max": null,
+   "education": "대졸(4년) 이상",
+   "job_type": "정규직",
+   "keywords": "사업기획, 정부과제, 특허·인증",
+   "posted": null,
+   "deadline": "2026-12-21",
+   "deadline_text": "2026-12-21",
+   "url": "https://freehire.me/jobs/jeonryaggihoegsil-saeobgihoeg-jeongbugwaje-teugheo-injeung-damdang-yejin-ju-z5owmxyu",
+   "origin": "사람인"
+  }
+ ]
+}
