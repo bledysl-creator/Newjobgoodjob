@@ -1,7 +1,7 @@
 ---
 task_id: 20261218-manual-fq2bqnlj
 job_id: manual-fq2bqnlj
-status: codex-done
+status: approved
 assigned: codex
 due: 2026-12-21
 deadline: 2026-12-26
@@ -33,4 +33,5 @@ url: https://freehire.me/api/v1/go/r-d-yeongugwaje-gwanri-gyeongryeogja-caeyong-
 - 회사의 사업 분야, 주력 제품·기술, 최근 투자·정부과제 이력을 공개 자료로 조사한다.
 
 ## 검토 기록 (Claude)
-- 
+-
+- 2026-12-18 (Claude): THE VC로 교차검증(청담동·조나단/나디아·2025.12 코스닥 421억 일치, 2011 설립·101명·국가 R&D 40건 추가). 직무가 경력 중심과 같아 추천, 서류 승인. 잡코리아 원문 '마감' 표시 → 회사 홈페이지 접수 가능 여부 먼저 확인. 포트폴리오·희망연봉 필수.

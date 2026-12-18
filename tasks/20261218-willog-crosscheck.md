@@ -1,7 +1,7 @@
 ---
 task_id: 20261218-willog-crosscheck
 job_id: manual-nxmukn5c
-status: codex-done
+status: approved
 assigned: codex
 priority: 1 (다음 묶음에 가장 먼저 포함)
 due: 2026-12-19
@@ -23,3 +23,6 @@ Claude가 사용자 요청으로 이 공고(`tasks/20261218-manual-nxmukn5c.md`)
 4. 결과: `tasks/out/20261218-willog-crosscheck.codex.md`, `codex/20261218-willog-crosscheck` 브랜치 PR, 이 지시서 `status: codex-done`.
 
 `tasks/20261218-manual-nxmukn5c.md` 지시서는 건드리지 않는다.
+
+## 검토 기록 (Claude)
+- 2026-12-18 (Claude): Codex 교차검증 반영. 시리즈 B(2023)·B-2(2025.12 유치/2026.05 발표), 미국 지사·싱가포르·일본 법인 구분, 국토부 콜드체인 인증체계 과제(인하대 총괄, 공동연구)를 서류에 반영해 다시 승인.
