@@ -1,7 +1,7 @@
 ---
 task_id: 20261218-manual-pa4lyrz4
 job_id: manual-pa4lyrz4
-status: todo
+status: approved
 assigned: codex
 due: 2026-12-23
 deadline: 2026-12-28
@@ -33,4 +33,5 @@ url: https://freehire.me/api/v1/go/jeongbujiweonsaeob-saeob-gwanri-saeobbi-jibha
 - 회사의 사업 분야, 주력 제품·기술, 최근 투자·정부과제 이력을 공개 자료로 조사한다.
 
 ## 검토 기록 (Claude)
-- 
+-
+- 2026-12-18 (Claude): THE VC로 교차검증(기술사업화·투자, 코라운드 시드 일치, 2019 설립·40명·국가 R&D 16건 추가). 차이: 본사 방배동(공식) vs 역삼동(THE VC), 기술거래기관(Codex) vs 액셀러레이터(THE VC). 정산 중심 자리로 추천(우선순위 낮음), 서류 승인.

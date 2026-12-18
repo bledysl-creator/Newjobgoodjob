@@ -1,7 +1,7 @@
 ---
 task_id: 20261218-manual-bnkavb2k
 job_id: manual-bnkavb2k
-status: todo
+status: approved
 assigned: codex
 due: 2026-12-22
 deadline: 2026-12-27
@@ -33,4 +33,5 @@ url: https://freehire.me/api/v1/go/ju-robigoseu-guggar-amp-d-yeongubi-mic-saeobg
 - 회사의 사업 분야, 주력 제품·기술, 최근 투자·정부과제 이력을 공개 자료로 조사한다.
 
 ## 검토 기록 (Claude)
-- 
+-
+- 2026-12-18 (Claude): THE VC로 교차검증(물류 AI 관제 SW·25명·시리즈 A 일치). 차이: 본사 인천(THE VC) vs 공고 역삼지사, 시리즈 A 금액 더벨 20억 납입/목표 60억 vs THE VC 36억. 스케일업 팁스 운영에 TIPS 경험이 맞아 추천, 서류 승인. 필수 시스템 중 이지바로 경험 없음.
