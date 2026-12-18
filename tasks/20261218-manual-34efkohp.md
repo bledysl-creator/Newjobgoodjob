@@ -1,7 +1,7 @@
 ---
 task_id: 20261218-manual-34efkohp
 job_id: manual-34efkohp
-status: todo
+status: codex-done
 assigned: codex
 due: 2026-12-19
 deadline: 2026-12-23
