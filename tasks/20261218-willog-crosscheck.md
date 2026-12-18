@@ -1,7 +1,7 @@
 ---
 task_id: 20261218-willog-crosscheck
 job_id: manual-nxmukn5c
-status: todo
+status: codex-done
 assigned: codex
 priority: 1 (다음 묶음에 가장 먼저 포함)
 due: 2026-12-19
