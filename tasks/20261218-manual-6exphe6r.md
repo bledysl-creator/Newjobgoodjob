@@ -1,7 +1,7 @@
 ---
 task_id: 20261218-manual-6exphe6r
 job_id: manual-6exphe6r
-status: todo
+status: codex-done
 assigned: codex
 due: 2026-12-21
 deadline: 2026-12-26
