@@ -1,7 +1,7 @@
 ---
 task_id: 20261218-manual-fq2bqnlj
 job_id: manual-fq2bqnlj
-status: todo
+status: codex-done
 assigned: codex
 due: 2026-12-21
 deadline: 2026-12-26
