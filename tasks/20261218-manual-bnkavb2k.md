@@ -1,7 +1,7 @@
 ---
 task_id: 20261218-manual-bnkavb2k
 job_id: manual-bnkavb2k
-status: todo
+status: codex-done
 assigned: codex
 due: 2026-12-22
 deadline: 2026-12-27
