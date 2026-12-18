@@ -1,7 +1,7 @@
 ---
 task_id: 20261218-manual-fanxll26
 job_id: manual-fanxll26
-status: todo
+status: codex-done
 assigned: codex
 due: 2026-12-19
 deadline: 2026-12-20
