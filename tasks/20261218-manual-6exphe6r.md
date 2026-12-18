@@ -1,7 +1,7 @@
 ---
 task_id: 20261218-manual-6exphe6r
 job_id: manual-6exphe6r
-status: todo
+status: approved
 assigned: codex
 due: 2026-12-21
 deadline: 2026-12-26
@@ -35,4 +35,5 @@ url: https://freehire.me/api/v1/go/ineeji-ju-iniji-guggagwaje-gwanri-mic-gyeongy
 - 회사의 사업 분야, 주력 제품·기술, 최근 투자·정부과제 이력을 공개 자료로 조사한다.
 
 ## 검토 기록 (Claude)
-- 
+-
+- 2026-12-18 (Claude): THE VC로 교차검증(2019 설립·성남 본사·62명·시리즈 A 일치, 국가 R&D 26건 추가 확인). 직무·근무지는 잘 맞지만 계약직(정규직 전환 가능)으로 시작해 조건부 추천. 서류는 승인해 두고 제출 여부는 사용자가 결정. 그리팅 지원 시 성적증명서 필수.
