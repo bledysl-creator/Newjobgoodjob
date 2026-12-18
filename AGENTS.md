@@ -22,7 +22,7 @@ Claude가 Codex의 상사다. Codex는 Claude가 `tasks/`에 남긴 작업 지�
 
 1. `tasks/*.md` 중 `status: todo`(없으면 `changes-requested`)이고 `deadline`이 가장 빠른 지시서 하나를 고른다. 없으면 "할 일 없음"이라고 답하고 끝낸다.
 2. `codex/<작업ID>` 브랜치를 만든다. `changes-requested`면 기존 브랜치와 PR 댓글의 고칠 점을 이어서 본다.
-3. 지시서의 "할 일"과 "중점"대로 공고·회사를 조사해 `tasks/out/<작업ID>.codex.md`에 쓴다 (`tasks/README.md` "Codex 결과물 형식"). 공개 정보만 쓰고 출처 링크를 단다. 사용자 이름·경력·성과는 쓰지 않는다.
+3. 지시서의 "할 일"과 "중점"대로 공고·회사를 조사해 `tasks/out/<작업ID>.codex.md`에 쓴다 (`tasks/README.md` "Codex 결과물 형식"). 공개 정보만 쓰고 출처 링크를 단다. 회사가 무엇을 만들고 어떤 사업을 하는지는 꼭 조사한다 (Claude가 따로 조사해 교차검증한다). 사용자 이름·경력·성과는 쓰지 않는다.
 4. 지시서 `status`를 `codex-done`으로 바꾸고 PR을 연다. PR 제목: `[지원서류] <회사> · <공고명>`. 본문: 확인한 페이지, 열지 못한 페이지, 자기소개서 문항·글자수.
 
 ## 작업 방식

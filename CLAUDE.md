@@ -204,7 +204,7 @@ GitHub Actions의 예약 실행은 붐비는 시간에 몇 분~수십 분 늦게
 - 지원서류 준비 흐름 (공고 지원 전 제출 서류): 자세한 단계와 검토 기준은 `tasks/README.md`.
   1. 지시: Claude가 `tasks/<YYYYMMDD>-<공고ID>.md`(양식 `tasks/TEMPLATE.md`, `status: todo`)를 main에 올린다. 마감 5일 전까지 승인되도록 `due`를 잡는다.
   2. 조사·뼈대: 사용자가 Codex에게 "tasks 다음 작업 해줘"라고 하면 Codex가 `status: todo` 중 마감이 가장 빠른 지시서를 맡아, 공고·회사 조사와 서류 뼈대를 `tasks/out/<작업ID>.codex.md`에 쓰고(공개 정보만, 경력 정보·PIN 불필요) `codex/<작업ID>` 브랜치 PR을 연다 (`status: codex-done`).
-  3. 완성·검토: Claude가 Codex 조사를 확인하고, 비공개 경력 자료로 자기소개서·경력기술서를 저장소 밖에서 완성해 사실·공고 맞춤·분량·문장을 검토한다. 조사가 크게 빠지면 PR에 적어 `changes-requested`로 돌려보낸다.
+  3. 교차검증·완성·검토: Claude도 회사가 무엇을 만들고 어떤 사업을 하는지 따로 조사해 Codex 조사와 교차검증하고, 그 배경지식으로 Codex 조사를 확인하고, 비공개 경력 자료로 자기소개서·경력기술서를 저장소 밖에서 완성해 사실·공고 맞춤·분량·문장을 검토한다. 조사가 크게 빠지면 PR에 적어 `changes-requested`로 돌려보낸다.
   4. 승인: Claude가 `scripts/seal.py publish`로 최종본을 대시보드 AI맞춤 작성에 암호화해 올리고(`status: approved`) PR을 main에 합친다.
   5. 완료 보고·전달: Claude 앱 프로젝트 스레드에 완료를 알리고 최종 .docx를 첨부한 뒤 `status: sent`. 메일은 사용자 개인 메일 계정이 연결된 경우에만 사용자 본인 주소로 보낸다(현재 회사 메일 계정으로 보내지 않는다). 이 저장소에 메일 주소를 적지 않는다. 다른 사람·기업에는 보내지 않는다.
   - Claude는 정해진 시간마다 열린 `codex/` PR을 확인해 검토를 시작한다.
