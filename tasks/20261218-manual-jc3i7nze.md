@@ -1,7 +1,7 @@
 ---
 task_id: 20261218-manual-jc3i7nze
 job_id: manual-jc3i7nze
-status: todo
+status: codex-done
 assigned: codex
 due: 2026-12-19
 deadline: 2026-12-23
