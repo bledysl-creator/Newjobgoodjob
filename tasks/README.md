@@ -16,6 +16,8 @@ Codex는 경력 정보나 PIN 없이 일한다 (2026-12-18 변경: Codex 클라�
 | 4. 승인 | Claude | 고친 최종본을 `scripts/seal.py publish`로 대시보드(AI맞춤 작성)에 암호화해 올리고, PR을 main에 합친다 | `approved` |
 | 5. 완료 보고·전달 | Claude | Claude 앱 프로젝트 스레드에 완료를 알리고 최종본 .docx를 첨부한다. 메일은 사용자 개인 메일 계정이 연결된 경우에만, 사용자 본인 주소로만 보낸다 | `sent` |
 
+한꺼번에 맡기려면 Codex에게 "tasks 전부 해줘"라고 한다 (한 번에 최대 5개, 마감 빠른 순, 지시서마다 PR 하나).
+
 작업ID 형식: `<지시한 날짜 YYYYMMDD>-<공고ID>` (예: `20261210-manual-bg4pesqe`).
 지시서는 공고 마감 **5일 전**까지 `approved`가 되도록 `due`를 잡는다.
 
