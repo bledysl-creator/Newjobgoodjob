@@ -1787,5 +1787,29 @@
   "result": "제외",
   "comment": "제외: 근무지 서울 송파구 (희망 지역 아님)",
   "first_seen": "2026-12-19"
+ },
+ "manual-xhl3s5ma": {
+  "id": "manual-xhl3s5ma",
+  "source": "manual",
+  "title": "[TIPS 선정] 정부 R&D·TIPS 과제 책임자(책임연구원) 경력 3년",
+  "company": "주식회사이네이블러",
+  "location": "서울 서초구 매헌로8길 39 (서울연구소)",
+  "salary": "연봉 4,800~6,500만원 + 과제 수주 성과급",
+  "salary_min": 4800,
+  "experience": "경력 3년 이상",
+  "exp_kind": "career",
+  "exp_min": 3,
+  "exp_max": null,
+  "education": "대졸(4년) 이상",
+  "job_type": "정규직 (수습 3개월)",
+  "keywords": "정부과제, R&D 과제, TIPS",
+  "posted": "2026-12-01",
+  "deadline": "2026-12-31",
+  "deadline_text": "2026-12-31",
+  "url": "https://freehire.me/jobs/tips-seonjeong-jeongbu-r-amp-d-tips-gwaje-caegimja-caegimyeonguweon-gyeongryeog-3nyeon-jusighoesaineibeulreo-xhl3s5ma",
+  "origin": "사람인",
+  "result": "꼭 맞음",
+  "comment": "꼭 맞음: 키워드 'R&D 과제', 서울 서초구 매헌로8길 39, 경력 3년 이상",
+  "first_seen": "2026-12-20"
  }
 }

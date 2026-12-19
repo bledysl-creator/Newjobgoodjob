@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-20",
+ "mode": "manual",
+ "sources": [
+  {
+   "id": "manual",
+   "name": "직접 수집",
+   "status": "ok",
+   "count": 1,
+   "note": "12/20 오전 8시 Claude가 공개 공고 페이지를 하나씩 확인 (사람인·잡코리아 재게시)"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "manual-xhl3s5ma",
+   "source": "manual",
+   "title": "[TIPS 선정] 정부 R&D·TIPS 과제 책임자(책임연구원) 경력 3년",
+   "company": "주식회사이네이블러",
+   "location": "서울 서초구 매헌로8길 39 (서울연구소)",
+   "salary": "연봉 4,800~6,500만원 + 과제 수주 성과급",
+   "salary_min": 4800,
+   "experience": "경력 3년 이상",
+   "exp_kind": "career",
+   "exp_min": 3,
+   "exp_max": null,
+   "education": "대졸(4년) 이상",
+   "job_type": "정규직 (수습 3개월)",
+   "keywords": "정부과제, R&D 과제, TIPS",
+   "posted": "2026-12-01",
+   "deadline": "2026-12-31",
+   "deadline_text": "2026-12-31",
+   "url": "https://freehire.me/jobs/tips-seonjeong-jeongbu-r-amp-d-tips-gwaje-caegimja-caegimyeonguweon-gyeongryeog-3nyeon-jusighoesaineibeulreo-xhl3s5ma",
+   "origin": "사람인"
+  }
+ ]
+}
