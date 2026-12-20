@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-21",
+ "mode": "manual",
+ "sources": [
+  {
+   "id": "manual",
+   "name": "직접 수집",
+   "status": "ok",
+   "count": 1,
+   "note": "12/21 오전 8시 Claude가 공개 공고 페이지를 하나씩 확인 (사람인·잡코리아 재게시)"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "manual-iinu5kdl",
+   "source": "manual",
+   "title": "경영지원 담당자 채용",
+   "company": "풀림",
+   "location": "서울 강남구 테헤란로77길 11-8 (삼성동)",
+   "salary": "공고에 없음",
+   "salary_min": null,
+   "experience": "경력 3년 이상",
+   "exp_kind": "career",
+   "exp_min": 3,
+   "exp_max": null,
+   "education": "공고에 없음",
+   "job_type": "정규직",
+   "keywords": "경영지원",
+   "posted": "2026-11-26",
+   "deadline": "2026-12-25",
+   "deadline_text": "2026-12-25",
+   "url": "https://freehire.me/jobs/gyeongyeongjiweon-damdangja-caeyong-pulrim-iinu5kdl",
+   "origin": "사람인"
+  }
+ ]
+}

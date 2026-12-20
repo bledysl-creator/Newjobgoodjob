@@ -1811,5 +1811,29 @@
   "result": "꼭 맞음",
   "comment": "꼭 맞음: 키워드 'R&D 과제', 서울 서초구 매헌로8길 39, 경력 3년 이상",
   "first_seen": "2026-12-20"
+ },
+ "manual-iinu5kdl": {
+  "id": "manual-iinu5kdl",
+  "source": "manual",
+  "title": "경영지원 담당자 채용",
+  "company": "풀림",
+  "location": "서울 강남구 테헤란로77길 11-8 (삼성동)",
+  "salary": "공고에 없음",
+  "salary_min": null,
+  "experience": "경력 3년 이상",
+  "exp_kind": "career",
+  "exp_min": 3,
+  "exp_max": null,
+  "education": "공고에 없음",
+  "job_type": "정규직",
+  "keywords": "경영지원",
+  "posted": "2026-11-26",
+  "deadline": "2026-12-25",
+  "deadline_text": "2026-12-25",
+  "url": "https://freehire.me/jobs/gyeongyeongjiweon-damdangja-caeyong-pulrim-iinu5kdl",
+  "origin": "사람인",
+  "result": "꼭 맞음",
+  "comment": "꼭 맞음: 키워드 '경영지원', 서울 강남구 테헤란로77길 11-8, 경력 3년 이상",
+  "first_seen": "2026-12-21"
  }
 }
