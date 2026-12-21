@@ -1,7 +1,7 @@
 ---
 task_id: 20261221-willog-cover-review
 job_id: manual-nxmukn5c
-status: todo
+status: codex-done
 assigned: codex
 priority: 1 (다음 작업에 가장 먼저)
 due: 2026-12-23
