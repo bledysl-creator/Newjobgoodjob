@@ -1,7 +1,7 @@
 ---
 task_id: 20261221-willog-cover-review
 job_id: manual-nxmukn5c
-status: codex-done
+status: approved
 assigned: codex
 priority: 1 (다음 작업에 가장 먼저)
 due: 2026-12-23
@@ -49,3 +49,6 @@ url: https://freehire.me/api/v1/go/wilrogeu-jeongbugwaje-r-amp-d-gihoeg-maenijeo
 - 기업에 제출하지 않는다.
 
 Claude가 검토 의견을 받아 최종본을 고치고 다시 암호화해 대시보드에 반영한다.
+
+## 검토 기록 (Claude)
+- 2026-12-21 (Claude): Codex 검토(21/30점, 431자 축소 제안, 회사 설명 오류 없음)를 받아 자기소개서를 다시 씀: 각 항목 첫 문장을 결론으로, 수치 나열·화살표 도식 축소, 회사 소개 축약, 협약·성과와 대외소통 사례를 분리, 공동연구 범위는 '참여기관별 일정 관리'로만 표현. 약 1,540자. Codex 디자인 시안(네이비 머리글·숫자 카드·번호 제목·회사 띠·바닥글)을 Claude 렌더러로 재현해 최종 파일을 만듦(저장소 밖). 대시보드 암호문 갱신.
