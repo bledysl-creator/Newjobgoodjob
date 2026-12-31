@@ -1,0 +1,57 @@
+{
+ "date": "2027-01-01",
+ "mode": "manual",
+ "sources": [
+  {
+   "id": "manual",
+   "name": "직접 수집",
+   "status": "ok",
+   "count": 2,
+   "note": "1/1 오전 8시 Claude가 공개 공고 페이지를 하나씩 확인 (사람인 재게시)"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "manual-wkrchfny",
+   "source": "manual",
+   "title": "경영지원본부 총무팀 경력직원 채용",
+   "company": "(주)덕산코트랜",
+   "location": "대구 달성군 다사읍 세천로4길 15",
+   "salary": "면접 후 결정",
+   "salary_min": null,
+   "experience": "경력 2~8년",
+   "exp_kind": "career",
+   "exp_min": 2,
+   "exp_max": 8,
+   "education": "대학(2,3년) 졸업 이상",
+   "job_type": "정규직",
+   "keywords": "총무, 경영지원, 정부지원사업 신청",
+   "posted": "2026-12-04",
+   "deadline": "2027-01-03",
+   "deadline_text": "2027-01-03",
+   "url": "https://freehire.me/jobs/gyeongyeongjiweonbonbu-congmutim-gyeongryeogjigweon-caeyong-ju-deogsankoteuraen-wkrchfny",
+   "origin": "사람인"
+  },
+  {
+   "id": "manual-3zcxkytb",
+   "source": "manual",
+   "title": "[주4.5일제] 공공사업·국가R&D 제안서 작성 및 사업기획 경력직",
+   "company": "퓨텍(주)",
+   "location": "서울 금천구 가산디지털1로 205-15",
+   "salary": "면접 후 결정",
+   "salary_min": null,
+   "experience": "경력 5년 이상",
+   "exp_kind": "career",
+   "exp_min": 5,
+   "exp_max": null,
+   "education": "공고 확인 필요",
+   "job_type": "정규직",
+   "keywords": "국가 R&D 사업, 정부지원사업, 제안서, 사업기획, 사업관리",
+   "posted": "2026-12-23",
+   "deadline": "2027-01-22",
+   "deadline_text": "2027-01-22",
+   "url": "https://freehire.me/jobs/ju4-5ilje-gonggongsaeob-guggar-amp-d-jeanseo-jagseong-mic-saeobgihoeg-gyeongryeogjig-pyuteg-ju-3zcxkytb",
+   "origin": "사람인"
+  }
+ ]
+}
